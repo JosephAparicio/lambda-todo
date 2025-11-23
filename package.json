@@ -1,0 +1,33 @@
+{
+    "name": "lambda-todo",
+    "version": "1.0.0",
+    "description": "AWS Lambda TODO API con TypeScript y DynamoDB",
+    "main": "dist/handler.js",
+    "scripts": {
+        "build": "tsc",
+        "watch": "tsc -w",
+        "clean": "rm -rf dist",
+        "prebuild": "npm run clean"
+    },
+    "keywords": [
+        "aws",
+        "lambda",
+        "dynamodb",
+        "typescript",
+        "serverless"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@aws-sdk/client-dynamodb": "^3.705.0",
+        "@aws-sdk/lib-dynamodb": "^3.705.0",
+        "uuid": "^11.0.3"
+    },
+    "devDependencies": {
+        "@types/aws-lambda": "^8.10.145",
+        "@types/node": "^22.10.1",
+        "@types/uuid": "^10.0.0",
+        "esbuild": "^0.27.0",
+        "typescript": "^5.7.2"
+    }
+}

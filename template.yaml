@@ -1,0 +1,62 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  lambda-todo
+  API REST serverless con Lambda, API Gateway y DynamoDB
+
+Globals:
+  Function:
+    Timeout: 10
+    Runtime: nodejs20.x
+    Architectures:
+      - x86_64
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref TodoTable
+
+Resources:
+  TodoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/
+      Handler: handler.handler
+      Description: Handler para operaciones GET y POST de TODOs
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref TodoTable
+      Events:
+        GetTodos:
+          Type: Api
+          Properties:
+            Path: /todos
+            Method: get
+        PostTodo:
+          Type: Api
+          Properties:
+            Path: /todos
+            Method: post
+
+  TodoTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: tec-practicantes-todo
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
+Outputs:
+  TodoApi:
+    Description: "URL del API Gateway para TODOs"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/todos"
+  
+  TodoFunctionArn:
+    Description: "ARN de la función Lambda"
+    Value: !GetAtt TodoFunction.Arn
+  
+  TodoTableName:
+    Description: "Nombre de la tabla DynamoDB"
+    Value: !Ref TodoTable
