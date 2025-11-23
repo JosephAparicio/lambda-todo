@@ -112,6 +112,8 @@ sam deploy --guided
 - Disable rollback: `N`
 - TodoFunction may not have authorization defined: `Y`
 - Save arguments to configuration file: `Y`
+- SAM configuration file: `Presiona Enter (acepta el default)`
+- SAM configuration environment: `Presiona Enter (acepta el default)`
 
 ### 5. Obtener URL del API
 
